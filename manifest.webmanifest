@@ -1,0 +1,17 @@
+{
+  "name": "Cadência — Metrônomo e Hinário",
+  "short_name": "Cadência",
+  "description": "Metrônomo musical e Hinário metronômico.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": ["music", "education"],
+  "prefer_related_applications": false,
+  "background_color": "#fbf7f5",
+  "theme_color": "#a94773",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
