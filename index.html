@@ -51,6 +51,15 @@
     .conductor .beat-label{font:500 13px var(--serif);dominant-baseline:central}
     .conductor .moving-ball{stroke-width:2.2}
     .conductor .motion-arrow{pointer-events:none}
+    /* Traços pontilhados e marcadores no padrão das referências enviadas */
+    .conductor .motion-path{stroke-width:6;stroke-dasharray:0 13;stroke-linecap:round;opacity:1}
+    .conductor .prep-path{stroke:#20b7f2;stroke-width:4}
+    .conductor .prep-label{fill:#20a9e7;font:700 17px var(--sans)}
+    .conductor .beat-node{stroke:#fffdfa;stroke-width:3.5}
+    .conductor .beat-label{font:800 18px var(--sans);dominant-baseline:central}
+    .conductor .beat-origin{stroke:#fffdfa;stroke-width:3}
+    .conductor .beat-glint{fill:#b9afc5;pointer-events:none}
+    .conductor .moving-ball{fill:#40305b;stroke:none;filter:drop-shadow(0 1px 2px rgba(56,43,53,.2))}
   </style>
 </head>
 <body>
@@ -110,79 +119,82 @@
     function syncHymn(){const n=Number(state.hymnBpm);$('#hymnBpm').textContent=fmtBpm(n);$('#hymnTempo').value=n;drawBeats('#hymnBeats',Number(state.hymnMeter.split('/')[0]),0)}
     function syncFree(){const n=Number(state.freeBpm);$('#freeBpm').textContent=n;$('#freeTempo').value=n;$('#freeTempoHint').textContent=tempoName(n);document.querySelectorAll('#view-free [data-free-bpm]').forEach(b=>b.classList.toggle('active',Number(b.dataset.freeBpm)===n));drawBeats('#freeBeats',Number(state.freeMeter.split('/')[0]),0)}
     function beatLayout(count){
-      const patterns={
-        2:{viewBox:'0 0 250 300',points:[[120,250],[120,76]],groups:[0,1],nodeR:8,curves:[
-          'M120 250 C126 207 121 144 120 76',
-          'M120 76 C151 20 220 34 220 118 C220 176 184 223 120 250'
-        ],prep:[68,145,68,252,78,145,'end'],labels:[[120,274,'middle'],[103,82,'end']]},
-        3:{viewBox:'0 0 300 250',points:[[112,218],[255,154],[128,48]],groups:[0,1,2],nodeR:8,curves:[
-          'M112 218 C151 192 202 151 255 154',
-          'M255 154 C249 83 191 43 128 48',
-          'M128 48 C91 98 98 165 112 218'
-        ],prep:[82,120,82,220,74,126,'end'],labels:[[112,241,'middle'],[271,158,'start'],[128,31,'middle']]},
-        4:{viewBox:'0 0 280 245',points:[[143,205],[25,153],[260,121],[151,49]],groups:[1,1,2,3],nodeR:8,curves:[
-          'M143 205 C113 176 65 138 25 153',
-          'M25 153 C86 83 199 80 260 121',
-          'M260 121 C249 70 211 37 151 49',
-          'M151 49 C146 94 143 151 143 205'
-        ],prep:[143,92,143,208,134,91,'end'],labels:[[143,226,'middle'],[13,157,'end'],[269,124,'start'],[151,31,'middle']]},
-        5:{viewBox:'0 0 270 190',points:[[132,161],[79,139],[27,103],[198,101],[235,73]],groups:[0,0,1,1,1],nodeR:7,curves:[
-          'M132 161 C111 145 96 137 79 139',
-          'M79 139 C53 130 38 111 27 103',
-          'M27 103 C76 63 153 69 198 101',
-          'M198 101 C211 75 224 67 235 73',
-          'M235 73 C260 130 203 176 132 161'
-        ],prep:[126,65,126,170,126,57,'middle'],labels:[[132,179,'middle'],[67,143,'end'],[16,106,'end'],[207,105,'start'],[243,68,'start']]},
-        9:{viewBox:'0 0 330 235',points:[[146,204],[98,191],[47,176],[193,168],[230,151],[279,133],[229,106],[184,84],[146,59]],groups:[0,0,0,1,1,2,2,2,2],nodeR:6.3,curves:[
-          'M146 204 C127 195 111 190 98 191',
-          'M98 191 C77 184 60 176 47 176',
-          'M47 176 C83 126 144 148 193 168',
-          'M193 168 C209 158 221 151 230 151',
-          'M230 151 C259 146 275 139 279 133',
-          'M279 133 C276 103 252 93 229 106',
-          'M229 106 C213 74 198 70 184 84',
-          'M184 84 C169 50 155 48 146 59',
-          'M146 59 C134 105 139 163 146 204'
-        ],prep:[157,112,157,207,157,104,'middle'],labels:[[146,221,'middle'],[88,194,'end'],[37,179,'end'],[193,184,'middle'],[239,154,'start'],[291,136,'start'],[239,104,'start'],[184,69,'middle'],[146,43,'middle']]},
-        12:{viewBox:'0 0 310 240',points:[[157,207],[196,187],[220,157],[170,155],[140,149],[103,133],[202,116],[234,107],[270,92],[85,77],[188,59],[141,36]],groups:[0,0,0,1,1,1,2,2,2,3,3,3],nodeR:5.6,curves:[
-          'M157 207 C171 190 185 183 196 187',
-          'M196 187 C211 177 222 161 220 157',
-          'M220 157 C210 147 187 148 170 155',
-          'M170 155 C159 147 149 143 140 149',
-          'M140 149 C124 145 111 136 103 133',
-          'M103 133 C126 104 171 106 202 116',
-          'M202 116 C218 115 228 109 234 107',
-          'M234 107 C250 100 263 94 270 92',
-          'M270 92 C217 63 148 61 85 77',
-          'M85 77 C116 58 160 53 188 59',
-          'M188 59 C175 32 152 26 141 36',
-          'M141 36 C130 82 144 151 157 207'
-        ],prep:[155,119,155,210,124,111,'end'],labels:[[157,226,'middle'],[202,195,'start'],[228,162,'start'],[170,171,'middle'],[140,165,'middle'],[94,136,'end'],[202,132,'middle'],[241,111,'start'],[278,96,'start'],[75,80,'end'],[188,47,'middle'],[141,24,'middle']]}
+      const reference={
+        2:{viewBox:'0 0 300 420',points:[[105,355],[105,105]],groups:[0,1],curves:[
+          'M105 355 C103 280 108 190 105 105',
+          'M105 105 C50 61 72 10 111 13 C169 17 156 91 130 127 C124 211 123 295 105 355'
+        ]},
+        3:{viewBox:'0 0 420 400',points:[[78,350],[330,205],[112,90]],groups:[0,1,2],curves:[
+          'M78 350 C131 308 196 230 330 205',
+          'M330 205 C275 94 186 60 112 90',
+          'M112 90 C83 171 77 275 78 350'
+        ]},
+        4:{viewBox:'0 0 430 430',points:[[210,372],[52,266],[376,196],[246,74]],groups:[0,1,2,3],curves:[
+          'M210 372 C177 313 105 244 52 266',
+          'M52 266 C120 164 278 150 376 196',
+          'M376 196 C347 116 302 66 246 74',
+          'M246 74 C232 163 214 277 210 372'
+        ]},
+        6:{viewBox:'0 0 450 430',points:[[210,374],[102,320],[43,268],[300,235],[390,177],[226,104]],groups:[0,0,0,1,1,1],curves:[
+          'M210 374 C176 339 134 307 102 320',
+          'M102 320 C59 312 37 285 43 268',
+          'M43 268 C123 159 232 182 300 235',
+          'M300 235 C335 201 365 176 390 177',
+          'M390 177 C334 97 287 70 226 104',
+          'M226 104 C211 188 207 288 210 374'
+        ]},
+        9:{viewBox:'0 0 450 430',points:[[210,374],[123,343],[41,304],[299,280],[363,263],[429,245],[353,143],[284,112],[216,84]],groups:[0,0,0,1,1,1,2,2,2],curves:[
+          'M210 374 C180 350 151 335 123 343',
+          'M123 343 C82 345 44 324 41 304',
+          'M41 304 C100 208 218 239 299 280',
+          'M299 280 C322 264 345 254 363 263',
+          'M363 263 C389 256 414 247 429 245',
+          'M429 245 C408 170 372 130 353 143',
+          'M353 143 C331 99 304 91 284 112',
+          'M284 112 C263 72 237 74 216 84',
+          'M216 84 C207 175 207 293 210 374'
+        ]},
+        12:{viewBox:'0 0 450 440',points:[[220,394],[264,384],[320,375],[116,350],[68,330],[25,310],[298,278],[356,265],[418,245],[98,164],[284,132],[191,78]],groups:[0,0,0,1,1,1,2,2,2,3,3,3],curves:[
+          'M220 394 C234 373 252 378 264 384',
+          'M264 384 C286 358 311 360 320 375',
+          'M320 375 C300 344 251 333 116 350',
+          'M116 350 C101 339 83 324 68 330',
+          'M68 330 C53 330 31 314 25 310',
+          'M25 310 C94 220 216 242 298 278',
+          'M298 278 C321 277 340 263 356 265',
+          'M356 265 C383 262 404 246 418 245',
+          'M418 245 C330 158 209 142 98 164',
+          'M98 164 C158 113 229 109 284 132',
+          'M284 132 C270 82 221 57 191 78',
+          'M191 78 C177 176 194 299 220 394'
+        ]}
       };
-      if(patterns[count])return patterns[count];
-      const width=310,height=230,cx=155,cy=116,rx=112,ry=78,points=[];
-      for(let i=0;i<count;i++){const angle=Math.PI/2+i*2*Math.PI/count;points.push([+(cx+rx*Math.cos(angle)).toFixed(1),+(cy+ry*Math.sin(angle)).toFixed(1)])}
-      const curves=points.map((a,i)=>{const b=points[(i+1)%count],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=dx/len,ny=dy/len,bulge=15;return `M${a[0]} ${a[1]} C${a[0]+dx*.34+nx*bulge} ${a[1]+dy*.34+ny*bulge} ${a[0]+dx*.66+nx*bulge} ${a[1]+dy*.66+ny*bulge} ${b[0]} ${b[1]}`});
+      const genericPoints={
+        5:[[210,374],[118,319],[44,267],[290,237],[382,164]],
+        7:[[210,374],[122,323],[45,275],[176,239],[323,220],[397,164],[258,98]],
+        8:[[210,374],[135,326],[48,277],[132,236],[274,235],[383,190],[325,131],[234,91]],
+        10:[[210,374],[135,326],[48,277],[132,236],[249,246],[353,218],[403,167],[337,123],[272,87],[197,104]],
+        11:[[210,374],[135,326],[48,277],[132,236],[249,246],[353,218],[403,167],[337,123],[272,87],[201,58],[131,76]]
+      };
+      if(reference[count]){const prep=count===2?[135,270,135,383,149,294,'start']:count===3?[110,270,110,383,124,294,'start']:count===12?[245,300,245,408,262,323,'start']:[248,270,248,383,262,320,'start'];return {...reference[count],nodeR:18,labels:null,prep}}
+      const points=genericPoints[count]||Array.from({length:count},(_,i)=>{const a=Math.PI/2+i*2*Math.PI/count;return [210+155*Math.cos(a),220+145*Math.sin(a)]});
       const groups=points.map((_,i)=>Math.min(3,Math.floor(i/(count/4))));
-      const labels=points.map(([x,y],i)=>{if(i===0)return [x,y+20,'middle'];if(x<48)return [x-11,y+3,'end'];if(x>262)return [x+11,y+3,'start'];if(y<55)return [x,y-12,'middle'];return [x+(x<cx?-10:10),y+3,x<cx?'end':'start']});
-      return {viewBox:`0 0 ${width} ${height}`,points,groups,curves,nodeR:count>8?5.8:7,labels,prep:[155,86,155,196,155,79,'middle']};
+      const curves=points.map((a,i)=>{const b=points[(i+1)%count],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,bulge=(i%2?1:-1)*Math.min(62,Math.max(24,len*.22));return `M${a[0]} ${a[1]} C${a[0]+dx*.28+nx*bulge} ${a[1]+dy*.28+ny*bulge} ${a[0]+dx*.72+nx*bulge} ${a[1]+dy*.72+ny*bulge} ${b[0]} ${b[1]}`});
+      return {viewBox:'0 0 450 430',points,groups,curves,nodeR:18,labels:null,prep:[248,270,248,383,262,320,'start']};
     }
     function drawBeats(selector,count,active=0){
-      const box=$(selector),pattern=beatLayout(count),pts=pattern.points,colors=['#29282b','#315894','#31845c','#cc4e52'],paths=[];
-      let markup=`<svg viewBox="${pattern.viewBox}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${count} tempos; desenho de regência proporcional"><defs><marker id="prep-arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10 Z" fill="#55bad6"/></marker></defs>`;
-      const [vx,vy,vw,vh]=pattern.viewBox.split(' ').map(Number);markup+=`<rect x="4" y="4" width="${vw-8}" height="${vh-8}" fill="none" stroke="#77d2ef" stroke-width="1.2"/>`;
-      for(let i=0;i<count;i++){
-        const d=pattern.curves[i],col=colors[pattern.groups[i]%colors.length];paths.push(d);markup+=`<path class="motion-path" d="${d}" stroke="${col}"/>`;
-      }
+      const box=$(selector),pattern=beatLayout(count),pts=pattern.points,colors=['#aaa9b8','#99b5ff','#8bdab6','#ff9aae'],startColor='#40305b';
+      let markup=`<svg viewBox="${pattern.viewBox}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trajeto de regência para ${count} tempos"><defs><marker id="prep-arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10 Z" fill="#20b7f2"/></marker></defs>`;
+      for(let i=0;i<count;i++){const d=pattern.curves[i],col=colors[pattern.groups[i]%colors.length];markup+=`<path class="motion-path" d="${d}" stroke="${col}"/>`}
       const [px,py,px2,py2,plx,ply,anchor]=pattern.prep;markup+=`<path class="prep-path" d="M${px} ${py} L${px2} ${py2}" marker-end="url(#prep-arrow)"/><text class="prep-label" x="${plx}" y="${ply}" text-anchor="${anchor}" style="text-anchor:${anchor}">Preparação</text>`;
-      for(let i=0;i<count;i++){
-        const [x,y]=pts[i],col=colors[pattern.groups[i]%colors.length],[lx,ly,la]=pattern.labels[i];
-        markup+=`<circle class="beat-node${i+1===active?' is-current':''}" data-beat="${i+1}" cx="${x}" cy="${y}" r="${pattern.nodeR}" fill="${col}"/><text class="beat-label${i+1===active?' is-current':''}" data-label="${i+1}" x="${lx}" y="${ly}" text-anchor="${la}" style="text-anchor:${la}" fill="${col}">${i+1}</text>`;
+      const [sx,sy]=pts[0];markup+=`<circle class="beat-node beat-origin${active===1?' is-current':''}" data-beat="1" cx="${sx}" cy="${sy}" r="19" fill="${startColor}"/><circle class="beat-glint" cx="${sx-6}" cy="${sy-7}" r="5.5"/>`;
+      for(let i=1;i<count;i++){
+        const [x,y]=pts[i],col=colors[pattern.groups[i]%colors.length];
+        markup+=`<circle class="beat-node${i+1===active?' is-current':''}" data-beat="${i+1}" cx="${x}" cy="${y}" r="${pattern.nodeR}" fill="${col}"/><text class="beat-label${i+1===active?' is-current':''}" data-label="${i+1}" x="${x}" y="${y}" text-anchor="middle" style="text-anchor:middle" fill="#fff">${i+1}</text>`;
       }
-      const first=pts[0];markup+=`<circle class="moving-ball" cx="${first[0]}" cy="${first[1]}" r="${Math.max(5,pattern.nodeR-1)}"/></svg>`;
-      box.innerHTML=markup;conductorPaths=[...box.querySelectorAll('.motion-path')];conductorNodes=[...box.querySelectorAll('.beat-node')];conductorLabels=[...box.querySelectorAll('.beat-label')];ballEl=box.querySelector('.moving-ball');conductorPaths.forEach(path=>{const len=path.getTotalLength(),t=len>55?.82:.62,p=path.getPointAtLength(len*t),q=path.getPointAtLength(Math.min(len,len*t+3)),dx=q.x-p.x,dy=q.y-p.y,n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,px=-uy,py=ux,tip=[p.x+ux*7,p.y+uy*7],base=[p.x-ux*3, p.y-uy*3],arrow=document.createElementNS('http://www.w3.org/2000/svg','polygon');arrow.setAttribute('class','motion-arrow');arrow.setAttribute('fill',path.getAttribute('stroke'));arrow.setAttribute('points',`${tip[0]},${tip[1]} ${base[0]+px*3.5},${base[1]+py*3.5} ${base[0]-px*3.5},${base[1]-py*3.5}`);path.parentNode.insertBefore(arrow,ballEl)});if(active)setActiveBeat(active);return paths;
+      markup+=`<circle class="moving-ball" cx="${sx}" cy="${sy}" r="10"/>`;box.innerHTML=markup;conductorPaths=[...box.querySelectorAll('.motion-path')];conductorNodes=[...box.querySelectorAll('.beat-node')];conductorLabels=[...box.querySelectorAll('.beat-label')];ballEl=box.querySelector('.moving-ball');if(active)setActiveBeat(active);return conductorPaths.map(path=>path.getAttribute('d'));
     }
-    function setActiveBeat(n){conductorNodes.forEach((el,i)=>el.classList.toggle('is-current',i===n-1));conductorLabels.forEach((el,i)=>el.classList.toggle('is-current',i===n-1))}
+    function setActiveBeat(n){conductorNodes.forEach(el=>el.classList.toggle('is-current',Number(el.dataset.beat)===n));conductorLabels.forEach(el=>el.classList.toggle('is-current',Number(el.dataset.label)===n))}
     function animateBall(){if(!timer||!ballEl||!conductorPaths.length)return;const index=(beat-1)%conductorPaths.length,path=conductorPaths[index],len=path.getTotalLength(),duration=60000/activeBpm(),progress=Math.max(0,Math.min(1,(performance.now()-beatStartedAt)/duration)),pt=path.getPointAtLength(len*progress);ballEl.setAttribute('cx',pt.x);ballEl.setAttribute('cy',pt.y);animFrame=requestAnimationFrame(animateBall)}
     function activeBpm(){return view==='hymn'?state.hymnBpm:state.freeBpm}function activeMeter(){return view==='hymn'?Number(state.hymnMeter.split('/')[0]):Number(state.freeMeter.split('/')[0])}
     function setBpm(value){if(view==='hymn'){const lo=Number($('#hymnTempo').min),hi=Number($('#hymnTempo').max),v=Math.max(lo,Math.min(hi,Number(value)||lo));state.hymnBpm=Math.round(v*2)/2;syncHymn()}else if(view==='free'){state.freeBpm=Math.max(30,Math.min(240,Math.round(Number(value)||30)));syncFree()}if(timer)restart()}

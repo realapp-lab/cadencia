@@ -1,4 +1,4 @@
-const CACHE='cadencia-v8';
+const CACHE='cadencia-v9';
 const ASSETS=['./','./index.html','./manifest.json','./catalog.json','./icon.svg','./fonts/fraunces-latin-wght-normal.woff2','./fonts/dm-sans-latin-ext-wght-normal.woff2'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('cadencia-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
