@@ -28,6 +28,29 @@
     #view-free .free-presets button span{display:block;margin-top:2px;color:var(--muted);font-size:10px;font-weight:500}#view-free .tuner-panel{margin-top:16px;padding:19px 22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#fffdfa 0%,#fbf3f5 100%);box-shadow:var(--shadow)}#view-free .tuner-head{display:flex;align-items:center;justify-content:space-between;gap:16px}#view-free .tuner-kicker{color:var(--berry);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}#view-free .tuner-head h3{margin:3px 0 0;font:600 25px/1.1 var(--serif)}#view-free .tuner-head p{margin:5px 0 0;color:var(--muted);font-size:12px}#view-free .tuner-toggle{min-height:42px;padding:0 16px;border:1px solid var(--berry);border-radius:12px;background:var(--berry);color:#fff;font:700 12px var(--sans)}#view-free .tuner-toggle:hover,#view-free .tuner-toggle[aria-pressed=true]{background:var(--plum);border-color:var(--plum)}#view-free .tuner-body{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.3fr);align-items:center;gap:22px;margin-top:19px;padding:16px 18px;border-radius:15px;background:rgba(245,232,237,.62)}#view-free .tuner-display{text-align:center}#view-free .tuner-note{font:600 58px/.95 var(--serif);color:var(--plum);letter-spacing:-2px}#view-free .tuner-frequency{margin-top:7px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}#view-free .tuner-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}#view-free .tuner-track{position:relative;height:5px;margin:17px 0 8px;border-radius:99px;background:linear-gradient(90deg,#d7a7b5 0%,#eed9df 35%,#a6b9a9 50%,#eed9df 65%,#d7a7b5 100%)}#view-free .tuner-center{position:absolute;left:50%;top:-6px;height:17px;width:2px;background:var(--sage)}#view-free .tuner-needle{position:absolute;left:50%;top:-7px;width:4px;height:19px;border-radius:9px;background:var(--plum);transform:translateX(-50%);transition:left .12s ease-out}#view-free .tuner-status{min-height:18px;text-align:center;color:var(--plum);font-size:11px;font-weight:700}#view-free .tuner-calibration{margin-top:14px;display:grid;grid-template-columns:1fr;gap:4px}#view-free .tuner-calibration>div:first-child{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}#view-free .tuner-calibration strong{color:var(--ink)}#view-free .tuning{width:100%;accent-color:var(--berry);height:5px;margin:6px 0 0}#view-free .tune-values{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}
     @media(max-width:720px){#view-free .app-head{align-items:start}#view-free .app-head h2{font-size:42px}#view-free .app-head p{font-size:14px}#view-free .free-layout>div{padding:16px 14px 14px;border-radius:19px}#view-free .song-picker{gap:6px;padding-bottom:13px}#view-free .song-picker .field{gap:5px}#view-free .song-picker label{font-size:10px}#view-free .song-picker select{max-width:48vw;height:38px;padding:0 8px;font-size:11px}#view-free .hymn-controls{grid-template-columns:68px minmax(0,1fr) 88px;gap:10px;padding:15px 0 8px}#view-free .bpm-value{font-size:45px}#view-free .conductor{min-height:270px;height:270px}#view-free .conductor svg{max-height:255px}#view-free .tap-panel{margin-top:11px;padding:14px 13px;border-radius:15px}#view-free .tap-panel h3{font-size:19px}#view-free .tap-btn{min-height:42px;padding:0 12px;font-size:11px}#view-free .free-presets{gap:6px}#view-free .free-presets button{padding:7px 10px;font-size:11px}#view-free .tuner-panel{padding:16px 14px;border-radius:17px}#view-free .tuner-body{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:13px 11px}#view-free .tuner-note{font-size:46px}#view-free .tuner-head h3{font-size:23px}#view-free .tuner-toggle{min-height:40px;padding:0 11px;font-size:11px}#view-free .app-button{min-height:48px;font-size:12px}}
     @media(max-width:410px){#view-free .song-picker{flex-direction:column;align-items:stretch}#view-free .song-picker .field{justify-content:space-between}#view-free .song-picker select{max-width:none;flex:1}#view-free .hymn-controls{grid-template-columns:58px minmax(0,1fr) 78px;gap:7px}#view-free .bpm-value{font-size:40px}#view-free .conductor{min-height:246px;height:246px}#view-free .tap-panel{align-items:flex-start;flex-direction:column}#view-free .tap-btn{width:100%}#view-free .tuner-head{align-items:flex-start;flex-direction:column}#view-free .tuner-toggle{width:100%}#view-free .tuner-body{grid-template-columns:1fr;gap:10px}#view-free .tuner-note{font-size:50px}}
+
+    /* Diagramas de regência: proporção fixa e leitura sem deformação */
+    .conductor{height:auto;min-height:clamp(280px,31vw,410px);display:grid;place-items:center;padding:8px 10px;overflow:hidden}
+    .conductor svg{width:min(100%,460px);height:auto;max-height:none;display:block;overflow:visible}
+    .conductor .motion-path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+    .conductor .beat-node{stroke:#fffdfa;stroke-width:2.5}
+    .conductor .beat-label{font:600 19px var(--sans);dominant-baseline:central}
+    .conductor .prep-path{fill:none;stroke:#50b6d1;stroke-width:2.2;stroke-linecap:round}.conductor .prep-head{fill:#50b6d1}.conductor .motion-arrow{pointer-events:none}
+    .conductor .prep-label{fill:#50b6d1;font:500 13px var(--sans);text-anchor:middle}
+    .conductor .moving-ball{fill:#bd4f83;stroke:#fffdfa;stroke-width:3.5;filter:drop-shadow(0 2px 4px rgba(56,43,53,.24))}
+    #view-free .conductor{height:auto;min-height:clamp(280px,31vw,410px)}
+    #view-free .conductor svg{width:min(100%,460px);height:auto;max-height:none}
+    @media(max-width:720px){.conductor{height:auto;min-height:280px;padding:6px 2px}.conductor svg{width:min(100%,390px);height:auto}#view-free .conductor{height:auto;min-height:280px}#view-free .conductor svg{height:auto}}
+    @media(max-width:410px){.conductor{min-height:255px}#view-free .conductor{min-height:255px}}
+
+    /* Traços de regência limpos, com proporção preservada nas referências */
+    .conductor .motion-path{stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+    .conductor .prep-path{fill:none;stroke:#55bad6;stroke-width:1.8;stroke-linecap:round}
+    .conductor .prep-label{fill:#55bad6;font:500 12px var(--sans)}
+    .conductor .beat-node{stroke:#fffdfa;stroke-width:1.7}
+    .conductor .beat-label{font:500 13px var(--serif);dominant-baseline:central}
+    .conductor .moving-ball{stroke-width:2.2}
+    .conductor .motion-arrow{pointer-events:none}
   </style>
 </head>
 <body>
@@ -86,8 +109,79 @@
     function loadSong(song){if(!song)return;state.song=song;const isHino=song.type==='Hino';$('#songName').textContent=`${isHino?'Hino':'Coro'} ${song.num} · ${song.title}`;$('#songTag').textContent=`${isHino?'HINO':'CORO'} ${song.num}`;$('#hymnEntry').value='Tética';const opts=song.tempo_options||[];const wrap=$('#tempoVariantWrap'),sel=$('#tempoVariant');if(opts.length>1){sel.innerHTML='';opts.forEach((o,i)=>{const option=document.createElement('option');option.value=i;option.textContent=`${fmtBpm(o.bpm_min)} / ${fmtBpm(o.bpm_avg)} / ${fmtBpm(o.bpm_max)} BPM`;sel.appendChild(option)});sel.value=String(song.default_tempo_index||0);wrap.hidden=false}else{wrap.hidden=true}applySongTempo(song,song.default_tempo_index||0,true);$('#hymnDataNote').textContent='Valores de andamento e compasso transcritos do comparativo do Hinário 5 enviado. O andamento médio é selecionado inicialmente; você pode ajustar dentro da faixa.'}
     function syncHymn(){const n=Number(state.hymnBpm);$('#hymnBpm').textContent=fmtBpm(n);$('#hymnTempo').value=n;drawBeats('#hymnBeats',Number(state.hymnMeter.split('/')[0]),0)}
     function syncFree(){const n=Number(state.freeBpm);$('#freeBpm').textContent=n;$('#freeTempo').value=n;$('#freeTempoHint').textContent=tempoName(n);document.querySelectorAll('#view-free [data-free-bpm]').forEach(b=>b.classList.toggle('active',Number(b.dataset.freeBpm)===n));drawBeats('#freeBeats',Number(state.freeMeter.split('/')[0]),0)}
-    function beatLayout(count){if(count===2)return[{x:300,y:315},{x:300,y:78}];if(count===3)return[{x:92,y:300},{x:510,y:200},{x:190,y:78}];if(count===4)return[{x:300,y:315},{x:72,y:210},{x:528,y:210},{x:300,y:78}];if(count===5)return[{x:300,y:315},{x:86,y:248},{x:142,y:112},{x:458,y:92},{x:520,y:244}];if(count===6)return[{x:300,y:315},{x:104,y:255},{x:112,y:128},{x:300,y:78},{x:488,y:128},{x:496,y:255}];if(count===7)return[{x:300,y:315},{x:92,y:270},{x:110,y:176},{x:210,y:95},{x:390,y:95},{x:490,y:176},{x:508,y:270}];const pts=[];for(let i=0;i<count;i++)pts.push({x:42+i*(516/(count-1)),y:i%2?112:292});return pts}
-    function drawBeats(selector,count,active=0){const box=$(selector),pts=beatLayout(count),colors=['#18795d','#b06b00','#7040a5','#b84470','#397f94','#9c5a35','#4e6f42','#874c7d'];const paths=[];let markup=`<svg viewBox="0 0 600 370" role="img" aria-label="${count} tempos; desenho de regência">`;markup+='<path class="arc-hint" d="M20 340 Q300 12 580 340"/>';for(let i=0;i<count;i++){const a=pts[i],b=pts[(i+1)%count],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,sign=i%2===0?-1:1,curve=Math.min(95,Math.max(28,len*.22))*sign;const c1={x:a.x+dx*.32+nx*curve,y:a.y+dy*.32+ny*curve},c2={x:a.x+dx*.72+nx*curve,y:a.y+dy*.72+ny*curve};const d=`M ${a.x} ${a.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${b.x} ${b.y}`;paths.push(d);markup+=`<path class="motion-path" d="${d}" stroke="${colors[i%colors.length]}"/>`}for(let i=0;i<count;i++){const p=pts[i],col=colors[i%colors.length];markup+=`<circle class="beat-node${i+1===active?' is-current':''}" data-beat="${i+1}" cx="${p.x}" cy="${p.y}" r="12" fill="${col}"/><text class="beat-label${i+1===active?' is-current':''}" data-label="${i+1}" x="${p.x}" y="${p.y+42}" fill="${col}">${i+1}</text>`}const first=pts[0];markup+=`<circle class="moving-ball" cx="${first.x}" cy="${first.y}" r="10"/>`;markup+='</svg>';box.innerHTML=markup;conductorPaths=[...box.querySelectorAll('.motion-path')];conductorNodes=[...box.querySelectorAll('.beat-node')];conductorLabels=[...box.querySelectorAll('.beat-label')];ballEl=box.querySelector('.moving-ball');if(active)setActiveBeat(active);return paths}
+    function beatLayout(count){
+      const patterns={
+        2:{viewBox:'0 0 250 300',points:[[120,250],[120,76]],groups:[0,1],nodeR:8,curves:[
+          'M120 250 C126 207 121 144 120 76',
+          'M120 76 C151 20 220 34 220 118 C220 176 184 223 120 250'
+        ],prep:[68,145,68,252,78,145,'end'],labels:[[120,274,'middle'],[103,82,'end']]},
+        3:{viewBox:'0 0 300 250',points:[[112,218],[255,154],[128,48]],groups:[0,1,2],nodeR:8,curves:[
+          'M112 218 C151 192 202 151 255 154',
+          'M255 154 C249 83 191 43 128 48',
+          'M128 48 C91 98 98 165 112 218'
+        ],prep:[82,120,82,220,74,126,'end'],labels:[[112,241,'middle'],[271,158,'start'],[128,31,'middle']]},
+        4:{viewBox:'0 0 280 245',points:[[143,205],[25,153],[260,121],[151,49]],groups:[1,1,2,3],nodeR:8,curves:[
+          'M143 205 C113 176 65 138 25 153',
+          'M25 153 C86 83 199 80 260 121',
+          'M260 121 C249 70 211 37 151 49',
+          'M151 49 C146 94 143 151 143 205'
+        ],prep:[143,92,143,208,134,91,'end'],labels:[[143,226,'middle'],[13,157,'end'],[269,124,'start'],[151,31,'middle']]},
+        5:{viewBox:'0 0 270 190',points:[[132,161],[79,139],[27,103],[198,101],[235,73]],groups:[0,0,1,1,1],nodeR:7,curves:[
+          'M132 161 C111 145 96 137 79 139',
+          'M79 139 C53 130 38 111 27 103',
+          'M27 103 C76 63 153 69 198 101',
+          'M198 101 C211 75 224 67 235 73',
+          'M235 73 C260 130 203 176 132 161'
+        ],prep:[126,65,126,170,126,57,'middle'],labels:[[132,179,'middle'],[67,143,'end'],[16,106,'end'],[207,105,'start'],[243,68,'start']]},
+        9:{viewBox:'0 0 330 235',points:[[146,204],[98,191],[47,176],[193,168],[230,151],[279,133],[229,106],[184,84],[146,59]],groups:[0,0,0,1,1,2,2,2,2],nodeR:6.3,curves:[
+          'M146 204 C127 195 111 190 98 191',
+          'M98 191 C77 184 60 176 47 176',
+          'M47 176 C83 126 144 148 193 168',
+          'M193 168 C209 158 221 151 230 151',
+          'M230 151 C259 146 275 139 279 133',
+          'M279 133 C276 103 252 93 229 106',
+          'M229 106 C213 74 198 70 184 84',
+          'M184 84 C169 50 155 48 146 59',
+          'M146 59 C134 105 139 163 146 204'
+        ],prep:[157,112,157,207,157,104,'middle'],labels:[[146,221,'middle'],[88,194,'end'],[37,179,'end'],[193,184,'middle'],[239,154,'start'],[291,136,'start'],[239,104,'start'],[184,69,'middle'],[146,43,'middle']]},
+        12:{viewBox:'0 0 310 240',points:[[157,207],[196,187],[220,157],[170,155],[140,149],[103,133],[202,116],[234,107],[270,92],[85,77],[188,59],[141,36]],groups:[0,0,0,1,1,1,2,2,2,3,3,3],nodeR:5.6,curves:[
+          'M157 207 C171 190 185 183 196 187',
+          'M196 187 C211 177 222 161 220 157',
+          'M220 157 C210 147 187 148 170 155',
+          'M170 155 C159 147 149 143 140 149',
+          'M140 149 C124 145 111 136 103 133',
+          'M103 133 C126 104 171 106 202 116',
+          'M202 116 C218 115 228 109 234 107',
+          'M234 107 C250 100 263 94 270 92',
+          'M270 92 C217 63 148 61 85 77',
+          'M85 77 C116 58 160 53 188 59',
+          'M188 59 C175 32 152 26 141 36',
+          'M141 36 C130 82 144 151 157 207'
+        ],prep:[155,119,155,210,124,111,'end'],labels:[[157,226,'middle'],[202,195,'start'],[228,162,'start'],[170,171,'middle'],[140,165,'middle'],[94,136,'end'],[202,132,'middle'],[241,111,'start'],[278,96,'start'],[75,80,'end'],[188,47,'middle'],[141,24,'middle']]}
+      };
+      if(patterns[count])return patterns[count];
+      const width=310,height=230,cx=155,cy=116,rx=112,ry=78,points=[];
+      for(let i=0;i<count;i++){const angle=Math.PI/2+i*2*Math.PI/count;points.push([+(cx+rx*Math.cos(angle)).toFixed(1),+(cy+ry*Math.sin(angle)).toFixed(1)])}
+      const curves=points.map((a,i)=>{const b=points[(i+1)%count],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=dx/len,ny=dy/len,bulge=15;return `M${a[0]} ${a[1]} C${a[0]+dx*.34+nx*bulge} ${a[1]+dy*.34+ny*bulge} ${a[0]+dx*.66+nx*bulge} ${a[1]+dy*.66+ny*bulge} ${b[0]} ${b[1]}`});
+      const groups=points.map((_,i)=>Math.min(3,Math.floor(i/(count/4))));
+      const labels=points.map(([x,y],i)=>{if(i===0)return [x,y+20,'middle'];if(x<48)return [x-11,y+3,'end'];if(x>262)return [x+11,y+3,'start'];if(y<55)return [x,y-12,'middle'];return [x+(x<cx?-10:10),y+3,x<cx?'end':'start']});
+      return {viewBox:`0 0 ${width} ${height}`,points,groups,curves,nodeR:count>8?5.8:7,labels,prep:[155,86,155,196,155,79,'middle']};
+    }
+    function drawBeats(selector,count,active=0){
+      const box=$(selector),pattern=beatLayout(count),pts=pattern.points,colors=['#29282b','#315894','#31845c','#cc4e52'],paths=[];
+      let markup=`<svg viewBox="${pattern.viewBox}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${count} tempos; desenho de regência proporcional"><defs><marker id="prep-arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10 Z" fill="#55bad6"/></marker></defs>`;
+      const [vx,vy,vw,vh]=pattern.viewBox.split(' ').map(Number);markup+=`<rect x="4" y="4" width="${vw-8}" height="${vh-8}" fill="none" stroke="#77d2ef" stroke-width="1.2"/>`;
+      for(let i=0;i<count;i++){
+        const d=pattern.curves[i],col=colors[pattern.groups[i]%colors.length];paths.push(d);markup+=`<path class="motion-path" d="${d}" stroke="${col}"/>`;
+      }
+      const [px,py,px2,py2,plx,ply,anchor]=pattern.prep;markup+=`<path class="prep-path" d="M${px} ${py} L${px2} ${py2}" marker-end="url(#prep-arrow)"/><text class="prep-label" x="${plx}" y="${ply}" text-anchor="${anchor}" style="text-anchor:${anchor}">Preparação</text>`;
+      for(let i=0;i<count;i++){
+        const [x,y]=pts[i],col=colors[pattern.groups[i]%colors.length],[lx,ly,la]=pattern.labels[i];
+        markup+=`<circle class="beat-node${i+1===active?' is-current':''}" data-beat="${i+1}" cx="${x}" cy="${y}" r="${pattern.nodeR}" fill="${col}"/><text class="beat-label${i+1===active?' is-current':''}" data-label="${i+1}" x="${lx}" y="${ly}" text-anchor="${la}" style="text-anchor:${la}" fill="${col}">${i+1}</text>`;
+      }
+      const first=pts[0];markup+=`<circle class="moving-ball" cx="${first[0]}" cy="${first[1]}" r="${Math.max(5,pattern.nodeR-1)}"/></svg>`;
+      box.innerHTML=markup;conductorPaths=[...box.querySelectorAll('.motion-path')];conductorNodes=[...box.querySelectorAll('.beat-node')];conductorLabels=[...box.querySelectorAll('.beat-label')];ballEl=box.querySelector('.moving-ball');conductorPaths.forEach(path=>{const len=path.getTotalLength(),t=len>55?.82:.62,p=path.getPointAtLength(len*t),q=path.getPointAtLength(Math.min(len,len*t+3)),dx=q.x-p.x,dy=q.y-p.y,n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,px=-uy,py=ux,tip=[p.x+ux*7,p.y+uy*7],base=[p.x-ux*3, p.y-uy*3],arrow=document.createElementNS('http://www.w3.org/2000/svg','polygon');arrow.setAttribute('class','motion-arrow');arrow.setAttribute('fill',path.getAttribute('stroke'));arrow.setAttribute('points',`${tip[0]},${tip[1]} ${base[0]+px*3.5},${base[1]+py*3.5} ${base[0]-px*3.5},${base[1]-py*3.5}`);path.parentNode.insertBefore(arrow,ballEl)});if(active)setActiveBeat(active);return paths;
+    }
     function setActiveBeat(n){conductorNodes.forEach((el,i)=>el.classList.toggle('is-current',i===n-1));conductorLabels.forEach((el,i)=>el.classList.toggle('is-current',i===n-1))}
     function animateBall(){if(!timer||!ballEl||!conductorPaths.length)return;const index=(beat-1)%conductorPaths.length,path=conductorPaths[index],len=path.getTotalLength(),duration=60000/activeBpm(),progress=Math.max(0,Math.min(1,(performance.now()-beatStartedAt)/duration)),pt=path.getPointAtLength(len*progress);ballEl.setAttribute('cx',pt.x);ballEl.setAttribute('cy',pt.y);animFrame=requestAnimationFrame(animateBall)}
     function activeBpm(){return view==='hymn'?state.hymnBpm:state.freeBpm}function activeMeter(){return view==='hymn'?Number(state.hymnMeter.split('/')[0]):Number(state.freeMeter.split('/')[0])}
